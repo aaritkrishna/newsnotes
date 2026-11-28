@@ -1,0 +1,11 @@
+read stories.json
+shown todays stories?
+yes: show todays stories!
+No (the saved date is NOT today):
+    try to fetch .rss for today
+    did that work?
+        yes: send to stories.json with today's date, then show sticky notes
+        no (Wi-Fi off): display fallback cached stories
+
+plan for the code
+i love feedparser because of the existence of "bozo" and that is why i used it the first time I made something like this

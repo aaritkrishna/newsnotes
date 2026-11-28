@@ -24,4 +24,3 @@ Each day, the first time I log in, I see the day's news on my desktop. Each arti
 - **Libraries / tools:** `feedparser`, Übersicht (macOS)
 - **Data storage:** `stories.json` (date + cached stories)
 `
-
