@@ -10,6 +10,8 @@ No (the saved date is NOT today):
 ^^ plan
 as of right now i'm making fetch.py, using feedparser
 i love feedparser because of the existence of "bozo" and that is why i used it the first time I made something like this
+now im doing the stuff for making stories.json work how i want it to
+first try doing this made it so stories.json would be stored in the folder above cd, so i used pathlib Path for this.
 
 Known limitations:
 - HN feed has no real descriptions. MVP decision: ax the feature for HN because I really don't think it would be worth the headache to implement for an MVP.
