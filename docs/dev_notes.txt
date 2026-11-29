@@ -21,20 +21,27 @@ mlstn 4:
 offline cache stuff, made the json create using a list comprehension, switched the check to isinstance
 stderr and stdout for the outputs too
 exits when no stories + no wifi
-visca barca y visca catalunya
+    ^^ fixed in mlstn 5!
+visca barca y visca catalunya - VAMOS
 
 mlstn 5:
 easy 5 goal win
 making the thing work in ubersicht now
-fistfought it for a bit because it wouldnt render but turns out it took all the stderr as actual errors and exited on a 500
+fistfought it for a bit because it wouldnt render, but one restart fixed the issue of nothing working. turns out it took all the stderr as actual errors and exited on a 500
 therefore i am AXING all the logs because they have served their purpose
 now the only stderrs are the actual errors
 
 mlstn 6:
 sticky notes time
-jsx rendering of the object with a few effects
-click detection for making the thing allow clicks to go to the news articles
+jsx rendering of the object with a few effects, like a small tilt and a drop shadow. i like the way they turned out a lot.
+click detection for making the thing allow clicks to go to the news article
+.replace() used so that the link is always treated as text and never as a command
+genuinely so happy with how this all turned out
+chuffed to bits, mlstn 7 is going to be README cleanup, then for the schedule section i am going to remove dupes!
 
+mlstn 7:
+updated README to be workable by someone with basic skill. this is the MVP done!
+i am taking a break dear god i've been programming since 9AM
 
 Known limitations:
 - HN feed has no real descriptions. MVP decision: ax the feature for HN because I really don't think it would be worth the headache to implement for an MVP.
