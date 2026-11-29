@@ -28,7 +28,15 @@ easy 5 goal win
 making the thing work in ubersicht now
 fistfought it for a bit because it wouldnt render but turns out it took all the stderr as actual errors and exited on a 500
 therefore i am AXING all the logs because they have served their purpose
+now the only stderrs are the actual errors
+
+mlstn 6:
+sticky notes time
+jsx rendering of the object with a few effects
+click detection for making the thing allow clicks to go to the news articles
+
 
 Known limitations:
 - HN feed has no real descriptions. MVP decision: ax the feature for HN because I really don't think it would be worth the headache to implement for an MVP.
   V2 idea: local host llm description (cost: resources, alternatively link an API key, but that is a waste of money)
+  repo must be cloned to ~/Documents/newsnotes
