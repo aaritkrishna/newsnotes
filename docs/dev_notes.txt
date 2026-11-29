@@ -7,5 +7,10 @@ No (the saved date is NOT today):
         yes: send to stories.json with today's date, then show sticky notes
         no (Wi-Fi off): display fallback cached stories
 
-plan for the code
+^^ plan
+as of right now i'm making fetch.py, using feedparser
 i love feedparser because of the existence of "bozo" and that is why i used it the first time I made something like this
+
+Known limitations:
+- HN feed has no real descriptions. MVP decision: ax the feature for HN because I really don't think it would be worth the headache to implement for an MVP.
+  V2 idea: local host llm description (cost: resources, alternatively link an API key, but that is a waste of money)
