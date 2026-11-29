@@ -1,21 +1,54 @@
 # NewsNotes
-
 A macOS desktop widget that shows the day's top stories from NPR as sticky notes.
 
-## Project goal
-Each day, the first time I log in, I see the day's news on my desktop. Each article is a sticky note with a title, a short description and a link for each story, without opening a browser.
+![screenshot](docs/how_they_look.png)
 
-## MVP scope
-- Fetch stories from the NPR feed
-- Clean up each story's title, short description and link
-- Cache stories once per day in `stories.json`
-- Show the stories as sticky notes on the desktop with an Ubersicht widget
-- Open the full article when a note is clicked
-- Fall back to cached stories when offline
+## Requirements
+- macOS
+- Apple Command Line Tools, which provide `/usr/bin/python3`. The widget calls this Python directly.
+
+## Setup
+1. Install the Command Line Tools if you don't already have them:
+   ```bash
+   xcode-select --install
+   ```
+   If it says they're already installed, you're set.
+2. Check that Python works:
+   ```bash
+   /usr/bin/python3 --version
+   ```
+   You should see something like `Python 3.9.6`. 
+
+3. Clone the repo into `~/Documents/newsnotes`:
+   ```bash
+   git clone https://github.com/aaritkrishna/newsnotes ~/Documents/newsnotes
+   cd ~/Documents/newsnotes
+   ```
+4. Install the requirements using the following command:
+   ```bash
+   /usr/bin/python3 -m pip install --user -r requirements.txt
+   ```
+5. Install Übersicht from https://tracesof.net/uebersicht/
+6. Link the widget (run this from inside the repo):
+   ```bash
+   ln -s "$PWD/newsnotes.widget" "$HOME/Library/Application Support/Übersicht/widgets/newsnotes.widget"
+   ```
+7. In Übersicht Preferences, make sure **Send to Background** is unchecked for this widget. If it's checked, clicking the sticky notes does nothing.
+
+## How it works
+- First time running, each day, the widget runs the check for the date in stories.json. If it is out of date, the RSS file for NPR is fetched, then the values from the RSS file are turned into stories.json alongside today's date. 
+- On later runs, if the date matches, nothing is changed.
+- With no Wi-Fi, the program falls back on the saved cache.
+- Clicking the sticky note opens the news story in your preferred browser.
+
+## Known limitations
+- Hacker News feed has no real descriptions
+- repo must be cloned to ~/Documents/newsnotes
+
 
 ## Future plans
 - Add Hacker News feed
-- Higher quality descriptions by sending the article to an LLM 
+- Higher quality descriptions by sending the article to a locally hosted LLM 
 - Removing dupes so stories aren’t repeated, using a cache
 - Dismiss, pin, remind me later options on notes
 
@@ -24,4 +57,4 @@ Each day, the first time I log in, I see the day's news on my desktop. Each arti
 - **Languages:** Python 3, JSX
 - **Libraries / tools:** `feedparser`, Übersicht (macOS)
 - **Data storage:** `stories.json` (date + cached stories)
-`
+
