@@ -40,6 +40,7 @@ A macOS desktop widget that shows the day's top stories from NPR as sticky notes
 - On later runs, if the date matches, nothing is changed.
 - With no Wi-Fi, the program falls back on the saved cache.
 - Clicking the sticky note opens the news story in your preferred browser.
+- Dupes (Articles with the same title as one from the day before) are removed.
 
 ## Known limitations
 - Hacker News feed has no real descriptions
@@ -49,7 +50,6 @@ A macOS desktop widget that shows the day's top stories from NPR as sticky notes
 ## Future plans
 - Add Hacker News feed
 - Higher quality descriptions by sending the article to a locally hosted LLM 
-- Removing dupes so stories aren’t repeated, using a cache
 - Dismiss, pin, remind me later options on notes
 
 

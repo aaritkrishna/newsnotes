@@ -40,8 +40,12 @@ else:
             #haha bozo exception
             data = {"date": None, "stories": []}
     else:
-        #list comprehension to get the title, description, and link for each entry in the feed
-        #changed because i wanted to make it more readable
+        #cleaned up titles from the last saved day, so we can skip repeats
+        seen = set()
+        if isinstance(saved, dict):
+            seen = {(s.get("title", "").strip().casefold()) for s in saved.get("stories", [])}
+
+        #list comprehension but only keep stories we haven't seen
         data = {
             "date": today,
             "stories": [
@@ -51,6 +55,7 @@ else:
                     "link": entry.get("link", ""),
                 }
                 for entry in feed.entries
+                if (entry.get("title", "").strip().casefold()) not in seen
             ],
         }
         STORIES_FILE.write_text(json.dumps(data, indent=2, ensure_ascii=False), encoding="utf-8")

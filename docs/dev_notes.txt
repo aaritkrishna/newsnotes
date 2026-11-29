@@ -43,6 +43,20 @@ mlstn 7:
 updated README to be workable by someone with basic skill. this is the MVP done!
 i am taking a break dear god i've been programming since 9AM
 
+mlstn 8:
+deduping!
+actually was very simple. counting a dupe as an article with the same title as the one from the day previous.
+just storing the titles in a cache worked out
+i used this because reasonably, if an article has changed name, it probably also changed content
+then i just cleaned up the list comprehension to make it only keep stories that arent dupes. 
+if an article shows up from 2 days ago that means its probably important so it will be brought up anyway.
+
+everything works the way i want it to i might actually cry
+
+we are actually done
+
+if anyone reads this message send an email to aaritkrishna@gmail.com containing the phrase "visca barca y visca catalunya" 
+
 Known limitations:
 - HN feed has no real descriptions. MVP decision: ax the feature for HN because I really don't think it would be worth the headache to implement for an MVP.
   V2 idea: local host llm description (cost: resources, alternatively link an API key, but that is a waste of money)

@@ -63,7 +63,7 @@ const styles = {
 
 // Open a story in the default browser. The link comes from the internet,
 // so only allow web links and quote it safely before it reaches the shell.
-// thank you SQL injection course i took when i was 15 to teach me how to not get hacked by a malicious link
+// thank you SQL injection video course i took when i was 15 to teach me how to not get hacked by a malicious link
 const openLink = (link) => {
   if (!/^https?:\/\//.test(link)) return;
   run(`open '${link.replace(/'/g, "'\\''")}'`);
