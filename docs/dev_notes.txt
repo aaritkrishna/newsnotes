@@ -17,6 +17,11 @@ first try doing this made it so stories.json would be stored in the folder above
 mlstn 3:
 date check time, fetch if saved date isn't todays date, or if no file, fetch and create
 we ballin, try and get this + offline cache to work fully before Barcelona game today
+mlsnt 4:
+offline cache stuff, made the json create using a list comprehension, switched the check to isinstance
+stderr and stdout for the outputs too
+exits when no stories + no wifi
+visca barca y visca catalunya
 
 Known limitations:
 - HN feed has no real descriptions. MVP decision: ax the feature for HN because I really don't think it would be worth the headache to implement for an MVP.
