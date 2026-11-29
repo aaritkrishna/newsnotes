@@ -8,6 +8,18 @@ FEED_URL = "https://feeds.npr.org/1001/rss.xml"
 STORIES_FILE = Path(__file__).resolve().parent / "stories.json"
 #.resolve() gets the absolute path of the file, .parent gets the directory of the file, and / "stories.json" appends "stories.json" to the directory path
 
+today = date.today().isoformat()
+
+# dont fetch if we already have today's stories
+try:
+    saved = json.loads(STORIES_FILE.read_text(encoding="utf-8"))
+except (FileNotFoundError, json.JSONDecodeError):
+    saved = None  # no file yet, or it's broken, just fetch
+
+if saved and saved.get("date") == today:
+    print("Already have today's stories")
+    sys.exit(0)
+
 #get the feed url from the command line arguments, or use the default feed url for npr
 url = sys.argv[1] if len(sys.argv) > 1 else FEED_URL
 feed = feedparser.parse(url)
@@ -28,7 +40,7 @@ for entry in feed.entries:
     })
 
 data = {
-    "date": date.today().isoformat(),
+    "date": today,
     "stories": stories,
 }
 
